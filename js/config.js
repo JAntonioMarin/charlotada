@@ -4,7 +4,7 @@ export const TOTAL_ROUNDS = 58;
 
 export const PERFECT_SCORE = POINTS.reduce((sum, p) => sum + p, 0);
 
-export const LAST_UPDATE = '9 de Noviembre de 2026';
+export const LAST_UPDATE = '22 de Noviembre de 2026';
 
 export const EVENT_TYPES = {
   RALLY: 'rally',
@@ -31,7 +31,7 @@ export const PILOTS = {
     'Antonelli', 'Russell', 'Hamilton', 'Leclerc', 'Piastri',
     'Norris', 'Verstappen', 'Hadjar', 'Bearman', 'Alonso',
     'Sainz', 'Hulkenberg', 'Gasly', 'Stroll', 'Albon',
-    'Tsunoda', 'Lawson', 'Colapinto',
+    'Tsunoda', 'Lawson', 'Colapinto', 'Lindblad',
   ]),
   moto: new Set([
     'M Marquez', 'A Marquez', 'Bezzecchi', 'Giannantonio', 'Martin',
