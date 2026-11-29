@@ -10,21 +10,58 @@ import { EVENT_TYPES } from './config.js';
 export const upcomingEvents = [
   {
     type: EVENT_TYPES.F1,
-    round: 56,
-    name: 'GP de Catar',
-    location: 'Lusail',
-    date: '29 nov 2026',
+    round: 58,
+    name: 'GP de Abu Dabi',
+    location: 'Yas Marina',
+    date: '6 dic 2026',
   },
+];
+
+export const events = [
   {
     type: EVENT_TYPES.MOTO,
     round: 57,
     name: 'MotoGP Valencia',
     location: 'Cheste',
     date: '29 nov 2026',
+    result: ['Fernandez', 'M Marquez', 'Acosta', 'Bezzecchi', 'Martin'],
+    picks: [
+      { player: 'Choro',    guesses: ['Bezzecchi', 'Martin',       'Giannantonio', 'M Marquez', 'Acosta'      ] },
+      { player: 'Dani',     guesses: ['Bezzecchi', 'Giannantonio', 'Acosta',       'Martin',    'Fernandez'   ] },
+      { player: 'Juanra',   guesses: ['M Marquez', 'Bezzecchi',    'Martin',       'Fernandez', 'Giannantonio'] },
+      { player: 'Juano',    guesses: ['Bezzecchi', 'M Marquez',    'Fernandez',    'Martin',    'Ogura'       ] },
+      { player: 'Sarri',    guesses: ['Bezzecchi', 'Martin',       'M Marquez',    'Fernandez', 'Ogura'       ] },
+      { player: 'Lechero',  guesses: ['Bezzecchi', 'M Marquez',    'Fernandez',    'Martin',    'Aldeguer'    ] },
+      { player: 'Cebolla',  guesses: ['M Marquez', 'Martin',       'Bezzecchi',    'A Marquez', 'Fernandez'   ] },
+      { player: 'Amador',   guesses: ['Bezzecchi', 'M Marquez',    'Martin',       'Fernandez', 'Acosta'      ] },
+      { player: 'Pilili',   guesses: ['-', '-', '-', '-', '-'] },
+      { player: 'Calcetin', guesses: ['Bezzecchi', 'M Marquez',    'Martin',       'Fernandez', 'Giannantonio'] },
+      { player: 'Angel',    guesses: ['M Marquez', 'Fernandez',    'Bezzecchi',    'Martin',    'Bastianini'  ] },
+      { player: 'David',    guesses: ['Bezzecchi', 'Giannantonio', 'M Marquez',    'Acosta',    'Fernandez'   ] },
+    ],
   },
-];
-
-export const events = [
+  {
+    type: EVENT_TYPES.F1,
+    round: 56,
+    name: 'GP de Catar',
+    location: 'Lusail',
+    date: '29 nov 2026',
+    result: ['Antonelli', 'Russell', 'Piastri', 'Verstappen', 'Norris'],
+    picks: [
+      { player: 'Choro',    guesses: ['Antonelli', 'Russell', 'Norris',     'Piastri',    'Verstappen'] },
+      { player: 'Dani',     guesses: ['Russell',   'Verstappen', 'Piastri', 'Leclerc',    'Norris'    ] },
+      { player: 'Juanra',   guesses: ['Antonelli', 'Russell', 'Norris',     'Verstappen', 'Piastri'   ] },
+      { player: 'Juano',    guesses: ['Russell',   'Antonelli', 'Norris',   'Verstappen', 'Piastri'   ] },
+      { player: 'Sarri',    guesses: ['Antonelli', 'Russell', 'Norris',     'Verstappen', 'Piastri'   ] },
+      { player: 'Lechero',  guesses: ['Antonelli', 'Russell', 'Norris',     'Piastri',    'Verstappen'] },
+      { player: 'Cebolla',  guesses: ['Antonelli', 'Russell', 'Norris',     'Verstappen', 'Piastri'   ] },
+      { player: 'Amador',   guesses: ['Russell',   'Norris',  'Verstappen', 'Antonelli',  'Piastri'   ] },
+      { player: 'Pilili',   guesses: ['-', '-', '-', '-', '-'] },
+      { player: 'Calcetin', guesses: ['-', '-', '-', '-', '-'] },
+      { player: 'Angel',    guesses: ['Antonelli', 'Norris',  'Piastri',    'Verstappen', 'Russell'   ] },
+      { player: 'David',    guesses: ['Russell',   'Norris',  'Antonelli',  'Piastri',    'Verstappen'] },
+    ],
+  },
   {
     type: EVENT_TYPES.MOTO,
     round: 55,
