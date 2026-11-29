@@ -108,6 +108,17 @@ body {
   50%       { opacity: 0.35; transform: scale(0.7); }
 }
 
+.live-badge--done {
+  background: rgba(245, 166, 35, 0.1);
+  border-color: rgba(245, 166, 35, 0.35);
+  color: var(--gold);
+}
+
+.live-badge--done .live-dot {
+  background: var(--gold);
+  animation: none;
+}
+
 /* ── STATS STRIP ──────────────────────────────────────────────────────────── */
 .stats {
   background: var(--surface);
@@ -510,6 +521,93 @@ tbody tr.row-enter {
 @media (prefers-reduced-motion: reduce) {
   .anim-ready          { opacity: 1; transform: none; transition: none; }
   tbody tr.row-enter   { animation: none; }
+}
+
+/* ── PODIUM ───────────────────────────────────────────────────────────────── */
+.podium-wrap {
+  position: relative;
+  padding-block-start: clamp(3rem, 10vw, 6rem);
+}
+
+.podium-fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.podium {
+  position: relative;
+  --silver: #c0c0c0;
+  --bronze: #cd7f32;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: clamp(0.4rem, 2vw, 1.25rem);
+  max-width: 760px;
+  margin-inline: auto;
+  list-style: none;
+}
+
+.podium-place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.podium-place--1 { order: 2; --place-color: var(--gold);   --step-h: clamp(110px, 18vw, 170px); }
+.podium-place--2 { order: 1; --place-color: var(--silver); --step-h: clamp(80px, 13vw, 125px); }
+.podium-place--3 { order: 3; --place-color: var(--bronze); --step-h: clamp(60px, 10vw, 95px); }
+
+.podium-trophy {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 260px;
+}
+
+.podium-name {
+  max-width: 100%;
+  margin-top: 0.25rem;
+  overflow: hidden;
+  font-size: clamp(0.85rem, 2.6vw, 1.3rem);
+  font-weight: 900;
+  color: var(--place-color);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podium-place--1 .podium-name { font-size: clamp(1rem, 3.2vw, 1.6rem); }
+
+.podium-pts {
+  margin-block: 0.15rem 0.6rem;
+  font-size: clamp(0.72rem, 1.8vw, 0.85rem);
+  font-weight: 700;
+  color: var(--text2);
+}
+
+.podium-step {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: var(--step-h);
+  padding-block-start: 0.75rem;
+  background: linear-gradient(180deg, var(--card2) 0%, var(--surface) 100%);
+  border: 1px solid var(--border);
+  border-block-start: 3px solid var(--place-color);
+  border-radius: 8px 8px 0 0;
+  box-shadow: var(--shadow);
+}
+
+.podium-pos {
+  font-size: clamp(1.4rem, 4.5vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--place-color);
 }
 
 /* ── UPCOMING EVENTS ──────────────────────────────────────────────────────── */

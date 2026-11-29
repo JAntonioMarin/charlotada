@@ -115,6 +115,20 @@ export function renderPerfectScores(standings) {
   return section('⭐ Tabla de Plenos', tableShell(`<th>POS</th><th>JUGADOR</th><th>PLENOS</th>`, tableRows));
 }
 
+export function renderPodium(standings) {
+  const steps = standings.slice(0, 3).map((d, i) => `<li class="podium-place podium-place--${i + 1}">
+    <canvas class="podium-trophy" data-place="${i + 1}" aria-hidden="true"></canvas>
+    <span class="podium-name">${d.name}</span>
+    <span class="podium-pts">${d.pts} pts</span>
+    <div class="podium-step"><span class="podium-pos">${d.pos}º</span></div>
+  </li>`).join('');
+
+  return section('🏆 Campeones Charlotada 2026', `<div class="podium-wrap">
+    <canvas class="podium-fireworks" aria-hidden="true"></canvas>
+    <ol class="podium" aria-label="Campeones de la temporada 2026">${steps}</ol>
+  </div>`);
+}
+
 export function renderUpcoming(upcoming) {
   if (upcoming.length === 0) {
     return section('📅 Próximos Eventos', `<div class="upcoming-empty">No hay eventos programados para esta semana</div>`);
