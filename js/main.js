@@ -3,9 +3,10 @@ import { events, upcomingEvents } from './data.js';
 import { buildStandings } from './engine.js';
 import {
   renderGeneral, renderPerfectScores, renderByType,
-  renderEvents, renderUpcoming,
+  renderEvents, renderUpcoming, renderPodium,
 } from './render.js';
 import { initAnimations, initCollapsibles } from './animations.js';
+import { initTrophies } from './podium.js';
 
 const eventsByType = EVENT_ORDER.reduce((acc, key) => ({ ...acc, [key]: [] }), {});
 events.forEach(ev => eventsByType[ev.type]?.push(ev));
@@ -28,7 +29,14 @@ Object.entries(stats).forEach(([id, value]) => {
 const footer = document.getElementById('footer-update');
 if (footer) footer.textContent = LAST_UPDATE;
 
+const seasonOver = events.length >= TOTAL_ROUNDS || new URLSearchParams(location.search).has('podio');
+if (seasonOver) {
+  document.querySelector('.live-badge').classList.add('live-badge--done');
+  document.querySelector('.live-badge-text').textContent = 'Temporada 2026 finalizada';
+}
+
 document.getElementById('app').innerHTML = [
+  seasonOver ? renderPodium(standings) : '',
   renderUpcoming(upcomingEvents),
   renderGeneral(standings),
   renderPerfectScores(standings),
@@ -38,3 +46,4 @@ document.getElementById('app').innerHTML = [
 
 initCollapsibles();
 initAnimations();
+if (seasonOver) initTrophies();
