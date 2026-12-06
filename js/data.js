@@ -7,17 +7,31 @@ import { EVENT_TYPES } from './config.js';
  * picks:  pronóstico de cada jugador para las posiciones 1º–5º
  */
 
-export const upcomingEvents = [
+export const upcomingEvents = [];
+
+export const events = [
   {
     type: EVENT_TYPES.F1,
     round: 58,
     name: 'GP de Abu Dabi',
     location: 'Yas Marina',
     date: '6 dic 2026',
+    result: ['Verstappen', 'Piastri', 'Antonelli', 'Norris', 'Russell'],
+    picks: [
+      { player: 'Choro',    guesses: ['Alonso',    'Verstappen', 'Hadjar',     'Russell', 'Norris' ] },
+      { player: 'Dani',     guesses: ['Russell',   'Antonelli',  'Norris',     'Verstappen', 'Leclerc'] },
+      { player: 'Juanra',   guesses: ['Verstappen', 'Antonelli', 'Hadjar',     'Russell', 'Piastri'] },
+      { player: 'Juano',    guesses: ['Alonso',    'Verstappen', 'Antonelli',  'Russell', 'Norris' ] },
+      { player: 'Sarri',    guesses: ['Antonelli', 'Russell',    'Verstappen', 'Hadjar',  'Hamilton'] },
+      { player: 'Lechero',  guesses: ['-', '-', '-', '-', '-'] },
+      { player: 'Cebolla',  guesses: ['Antonelli', 'Russell',    'Verstappen', 'Hadjar',  'Piastri'] },
+      { player: 'Amador',   guesses: ['-', '-', '-', '-', '-'] },
+      { player: 'Pilili',   guesses: ['-', '-', '-', '-', '-'] },
+      { player: 'Calcetin', guesses: ['Antonelli', 'Verstappen', 'Hadjar',     'Russell', 'Piastri'] },
+      { player: 'Angel',    guesses: ['-', '-', '-', '-', '-'] },
+      { player: 'David',    guesses: ['Antonelli', 'Russell',    'Verstappen', 'Piastri', 'Hadjar' ] },
+    ],
   },
-];
-
-export const events = [
   {
     type: EVENT_TYPES.MOTO,
     round: 57,
